@@ -1,6 +1,8 @@
 .floo-signin {
   --tx: 0px;
   --ty: 0px;
+  --rx: 0px;
+  --ry: 0px;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -46,7 +48,7 @@
   height: auto;
   overflow: visible;
   opacity: .68;
-  transform: translate(calc(-50% + var(--tx) * .45), calc(-50% + var(--ty) * .45));
+  transform: translate(calc(-50% + var(--rx)), calc(-50% + var(--ry)));
   pointer-events: none;
 }
 .floo-ring-base {
