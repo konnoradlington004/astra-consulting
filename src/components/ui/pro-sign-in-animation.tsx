@@ -85,6 +85,8 @@ export const Component = ({
       py += (targetY - py) * 0.05;
       portal.style.setProperty("--tx", `${px * -14}px`);
       portal.style.setProperty("--ty", `${py * -10}px`);
+      portal.style.setProperty("--rx", `${px * -6.3}px`);
+      portal.style.setProperty("--ry", `${py * -4.5}px`);
       frame = window.requestAnimationFrame(animate);
     };
 
@@ -184,13 +186,13 @@ export const Component = ({
       </svg>
 
       <header className="floo-top">
-        <a className="floo-wordmark" href="/" aria-label="Astra Consulting home">
+        <a className="floo-wordmark" href="./" aria-label="Astra Consulting home">
           <span className="floo-wordmark-mark">A</span>
           <span>ASTRA<span className="floo-wordmark-dot">.</span></span>
         </a>
         <div className="floo-join">
           New to Astra?
-          <button type="button" onClick={onCreateAccount}>
+          <button type="button" onClick={() => onCreateAccount ? onCreateAccount() : setStatus("Account creation is not connected yet.")}>
             Create account <ArrowRight size={15} />
           </button>
         </div>
@@ -204,10 +206,11 @@ export const Component = ({
           <p className="floo-subtitle floo-rise">Your next chapter awaits.</p>
 
           <form className="floo-form" onSubmit={handleSubmit}>
-            <label className="floo-field floo-rise">
+            <div className="floo-field floo-rise">
               <Mail className="floo-field-icon" size={18} />
-              <span className="sr-only">Email address</span>
+              <label className="sr-only" htmlFor="astra-email">Email address</label>
               <input
+                id="astra-email"
                 type="email"
                 name="email"
                 placeholder="Email address"
@@ -216,12 +219,13 @@ export const Component = ({
                 onChange={(event) => setEmail(event.target.value)}
                 required
               />
-            </label>
+            </div>
 
-            <label className="floo-field floo-rise">
+            <div className="floo-field floo-rise">
               <LockKeyhole className="floo-field-icon" size={18} />
-              <span className="sr-only">Password</span>
+              <label className="sr-only" htmlFor="astra-password">Password</label>
               <input
+                id="astra-password"
                 type={showPassword ? "text" : "password"}
                 name="password"
                 placeholder="Password"
@@ -239,10 +243,10 @@ export const Component = ({
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
-            </label>
+            </div>
 
             <div className="floo-forgot-row floo-rise">
-              <button type="button" onClick={onForgotPassword}>Forgot password?</button>
+              <button type="button" onClick={() => onForgotPassword ? onForgotPassword() : setStatus("Password recovery is not connected yet.")}>Forgot password?</button>
             </div>
 
             <button
@@ -278,7 +282,7 @@ export const Component = ({
 
           <p className="floo-status" role="status" aria-live="polite">{status}</p>
           <p className="floo-legal floo-rise">
-            By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.
+            Secure access to your Astra client workspace.
           </p>
         </div>
       </main>
